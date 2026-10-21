@@ -26,6 +26,14 @@ from nemo_curator.tasks import AudioTask
 # Supported languages for verification (Name-code labels written to ``skip_me_key``).
 _LANG_NAME_TO_CODE: dict[str, str] = {name: code for code, name in LANG_CODE_TO_NAME.items()}
 
+# Non-canonical surface forms the LLM commonly emits, mapped to ISO 639-1 codes.
+# Keys are lowercase. Canonical names live in LANG_CODE_TO_NAME and win first.
+_LANG_ALIASES: dict[str, str] = {
+    "malaysian": "ms",          # Malaysian standard variety (ISO 639-3 zsm) -> macrolanguage ms
+    "bahasa malaysia": "ms",
+    "bahasa melayu": "ms",
+}
+
 _LANG_PREFIXES = (
     "the text is in ",
     "the language is ",
@@ -65,6 +73,9 @@ def normalize_language_to_code(value: str) -> str | None:
     for name, code in _LANG_NAME_TO_CODE.items():
         if name.lower() == lowered:
             return code
+
+    if lowered in _LANG_ALIASES:
+        return _LANG_ALIASES[lowered]
 
     for prefix in _LANG_PREFIXES:
         if lowered.startswith(prefix):
