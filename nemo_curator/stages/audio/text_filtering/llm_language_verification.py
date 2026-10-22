@@ -32,6 +32,10 @@ _LANG_ALIASES: dict[str, str] = {
     "malaysian": "ms",          # Malaysian standard variety (ISO 639-3 zsm) -> macrolanguage ms
     "bahasa malaysia": "ms",
     "bahasa melayu": "ms",
+    "pushto": "ps",             # alternate English spelling
+    "southern pashto": "ps",    # Qwen3.5 official list name
+    "northern pashto": "ps",
+    "central pashto": "ps",
 }
 
 _LANG_PREFIXES = (
